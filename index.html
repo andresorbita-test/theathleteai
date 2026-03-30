@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Athlete.AI — Train Like Your Favorite Athlete</title>
+  <meta name="description" content="The world's first AI coaching app that watches you train in real time. Get live coaching through your AirPods.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Favicon placeholder -->
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <style>
+    /* ========== RESET & BASE ========== */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --black: #000000;
+      --white: #FFFFFF;
+      --blue: #00A3FF;
+      --blue-hover: #0090E0;
+      --blue-glow: rgba(0, 163, 255, 0.25);
+      --grey: #888888;
+      --grey-light: #AAAAAA;
+      --grey-dark: #666666;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--black);
+      color: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* ========== LAYOUT ========== */
+    .container {
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-height: 100vh;
+    }
+
+    section {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ========== TYPOGRAPHY ========== */
+    h1, h2, h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+    }
+
+    /* ========== LOGO ========== */
+    .logo-section {
+      padding-top: 60px;
+      padding-bottom: 48px;
+    }
+
+    .logo-section img {
+      height: 50px;
+      width: auto;
+    }
+
+    .logo-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      letter-spacing: 0.12em;
+      color: var(--white);
+    }
+
+    .logo-text span {
+      color: var(--blue);
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      padding-bottom: 40px;
+    }
+
+    .hero h1 {
+      font-size: clamp(48px, 10vw, 96px);
+      text-transform: uppercase;
+      line-height: 0.95;
+      margin-bottom: 20px;
+    }
+
+    .hero .subheadline {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(14px, 2.5vw, 20px);
+      font-weight: 500;
+      color: var(--blue);
+      max-width: 600px;
+      line-height: 1.5;
+    }
+
+    /* ========== SPORTS LINE ========== */
+    .sports-line {
+      padding: 32px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .sports-line p {
+      font-size: clamp(14px, 2vw, 18px);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* ========== VALUE PROPS ========== */
+    .value-props {
+      padding: 48px 0;
+      width: 100%;
+      max-width: 960px;
+    }
+
+    .value-props ul {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .value-props li {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 28px 24px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 16px;
+      text-align: left;
+      transition: border-color 0.25s ease, background 0.25s ease;
+      cursor: default;
+    }
+
+    .value-props li:hover {
+      background: rgba(0, 163, 255, 0.05);
+      border-color: rgba(0, 163, 255, 0.25);
+    }
+
+    .value-card-text {
+      font-size: clamp(14px, 1.6vw, 17px);
+      font-weight: 500;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .value-icon {
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 163, 255, 0.10);
+      border: 1px solid rgba(0, 163, 255, 0.18);
+      border-radius: 14px;
+    }
+
+    .value-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--blue);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    @media (max-width: 700px) {
+      .value-props {
+        max-width: 100%;
+      }
+
+      .value-props ul {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .value-props li {
+        flex-direction: row;
+        align-items: center;
+        padding: 20px 18px;
+        gap: 16px;
+      }
+
+      .value-card-text {
+        font-size: 15px;
+      }
+    }
+
+    /* ========== URGENCY ========== */
+    .urgency {
+      padding: 8px 0 40px;
+    }
+
+    .urgency p {
+      font-size: clamp(13px, 1.8vw, 16px);
+      color: var(--grey-light);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    /* ========== WAITLIST FORM ========== */
+    .waitlist {
+      padding: 0 0 20px;
+      width: 100%;
+      max-width: 520px;
+    }
+
+    .form-wrapper {
+      display: flex;
+      gap: 0;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 163, 255, 0.3);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-wrapper:focus-within {
+      border-color: var(--blue);
+      box-shadow: 0 0 24px var(--blue-glow);
+    }
+
+    .form-wrapper input[type="email"] {
+      flex: 1;
+      padding: 16px 20px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.04);
+      border: none;
+      outline: none;
+    }
+
+    .form-wrapper input[type="email"]::placeholder {
+      color: var(--grey-dark);
+    }
+
+    .form-wrapper button {
+      padding: 16px 28px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--black);
+      background: var(--blue);
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      letter-spacing: 0.02em;
+      transition: background-color 0.2s ease;
+    }
+
+    .form-wrapper button:hover {
+      background: var(--blue-hover);
+    }
+
+    .form-wrapper button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* Success / Error states */
+    .form-message {
+      margin-top: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      min-height: 22px;
+    }
+
+    .form-message.success {
+      color: #00E676;
+    }
+
+    .form-message.error {
+      color: #FF5252;
+    }
+
+    /* ========== SOCIAL PROOF ========== */
+    .social-proof {
+      padding: 8px 0 56px;
+    }
+
+    .social-proof p {
+      font-size: clamp(12px, 1.6vw, 14px);
+      color: var(--grey-dark);
+      font-weight: 500;
+    }
+
+    /* ========== SPORT SPECIFIC ========== */
+    .sport-specific {
+      padding: 0 0 80px;
+    }
+
+    .sport-specific p {
+      font-size: clamp(15px, 2vw, 19px);
+      font-weight: 500;
+      line-height: 1.7;
+      max-width: 640px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      width: 100%;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 32px 24px;
+      text-align: center;
+    }
+
+    footer p {
+      font-size: 13px;
+      color: var(--grey-dark);
+      font-weight: 500;
+      line-height: 1.8;
+    }
+
+    footer a {
+      color: var(--grey);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    footer a:hover {
+      color: var(--blue);
+    }
+
+    /* ========== ANIMATIONS ========== */
+    @media (prefers-reduced-motion: no-preference) {
+      .fade-up {
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeUp 0.6s ease forwards;
+      }
+
+      .fade-up:nth-child(1) { animation-delay: 0.1s; }
+      .fade-up:nth-child(2) { animation-delay: 0.2s; }
+      .fade-up:nth-child(3) { animation-delay: 0.3s; }
+      .fade-up:nth-child(4) { animation-delay: 0.4s; }
+      .fade-up:nth-child(5) { animation-delay: 0.5s; }
+      .fade-up:nth-child(6) { animation-delay: 0.6s; }
+      .fade-up:nth-child(7) { animation-delay: 0.7s; }
+      .fade-up:nth-child(8) { animation-delay: 0.8s; }
+
+      @keyframes fadeUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .pulse-glow {
+        animation: pulseGlow 3s ease-in-out infinite;
+      }
+
+      @keyframes pulseGlow {
+        0%, 100% { box-shadow: 0 0 20px var(--blue-glow); }
+        50% { box-shadow: 0 0 40px var(--blue-glow), 0 0 60px rgba(0, 163, 255, 0.1); }
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-up {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* ========== MOBILE RESPONSIVE ========== */
+    @media (max-width: 600px) {
+      .logo-section {
+        padding-top: 40px;
+        padding-bottom: 36px;
+      }
+
+      .hero {
+        padding-bottom: 28px;
+      }
+
+      .value-props ul {
+        gap: 20px;
+        padding: 0 8px;
+      }
+
+      .value-props li {
+        text-align: left;
+      }
+
+      .form-wrapper {
+        flex-direction: column;
+        border-radius: 12px;
+      }
+
+      .form-wrapper input[type="email"] {
+        border-radius: 0;
+        text-align: center;
+      }
+
+      .form-wrapper button {
+        padding: 16px;
+        border-radius: 0;
+      }
+
+      .sport-specific {
+        padding-bottom: 60px;
+      }
+    }
+
+    /* ========== FOCUS STATES (Accessibility) ========== */
+    .form-wrapper input[type="email"]:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: -2px;
+    }
+
+    .form-wrapper button:focus-visible {
+      outline: 2px solid var(--white);
+      outline-offset: -2px;
+    }
+
+    footer a:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+
+    <!-- Logo -->
+    <section class="logo-section fade-up" aria-label="Logo">
+      <!-- Replace src with your actual logo file -->
+      <img src="logo.png" alt="Athlete.AI logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+      <div class="logo-text" style="display:none;">ATHLETE<span>.AI</span></div>
+    </section>
+
+    <!-- Hero -->
+    <section class="hero fade-up">
+      <h1>Train Like Your<br>Favorite Athlete</h1>
+      <p class="subheadline">The World's First AI Coaching App That Watches You Train In Real Time</p>
+    </section>
+
+    <!-- Sports Line -->
+    <section class="sports-line fade-up">
+      <p>Basketball &nbsp;•&nbsp; Golf &nbsp;•&nbsp; Soccer &nbsp;•&nbsp; Baseball</p>
+    </section>
+
+    <!-- Value Props -->
+    <section class="value-props fade-up">
+      <ul role="list">
+        <li>
+          <span class="value-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </span>
+          <span class="value-card-text">Live AI coaching in your ear through AirPods</span>
+        </li>
+        <li>
+          <span class="value-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          </span>
+          <span class="value-card-text">Train like your favorite pro athlete in real time</span>
+        </li>
+        <li>
+          <span class="value-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+          </span>
+          <span class="value-card-text">Track every rep and see your improvement daily</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Urgency -->
+    <section class="urgency fade-up">
+      <p>Be First. Early access spots are limited.</p>
+    </section>
+
+    <!-- Waitlist Form -->
+    <section class="waitlist fade-up">
+      <form id="waitlist-form" class="form-wrapper pulse-glow" aria-label="Join the waitlist">
+        <input
+          type="email"
+          id="email-input"
+          name="email"
+          placeholder="Enter your email"
+          required
+          autocomplete="email"
+          aria-label="Email address"
+        >
+        <button type="submit" id="submit-btn">Get Early Access</button>
+      </form>
+      <p id="form-message" class="form-message" aria-live="polite"></p>
+    </section>
+
+    <!-- Social Proof -->
+    <section class="social-proof fade-up">
+      <p>Join thousands of athletes already on the waitlist</p>
+    </section>
+
+    <!-- Sport Specific -->
+    <section class="sport-specific fade-up">
+      <p>Whether you're perfecting your jump shot or fixing your golf swing — Athlete.AI has you covered.</p>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>
+      Athlete.AI &copy; 2026 — Coming Soon
+      <br>
+      <a href="https://instagram.com/theathleteai" target="_blank" rel="noopener noreferrer">Instagram: @theathleteai</a>
+      &nbsp;|&nbsp;
+      <a href="https://tiktok.com/@theathleteai" target="_blank" rel="noopener noreferrer">TikTok: @theathleteai</a>
+    </p>
+  </footer>
+
+  <script>
+    /*
+     * EMAIL COLLECTION — Mailchimp Integration
+     *
+     * HOW TO SET UP:
+     * 1. Go to https://mailchimp.com and create a FREE account
+     * 2. Create an Audience (or use default)
+     * 3. Go to: Audience > Signup Forms > Embedded Forms
+     * 4. Copy the form action URL (looks like: https://YOURDOMAIN.us21.list-manage.com/subscribe/post?u=XXXXX&id=XXXXX)
+     * 5. Replace YOUR_MAILCHIMP_ACTION_URL below with that URL
+     * 6. All emails will appear in your Mailchimp Audience
+     */
+
+    const MAILCHIMP_ACTION_URL = 'https://gmail.us1.list-manage.com/subscribe/post?u=fd5e369db3334c2379e5746b5&id=ebecb7d31a&f_id=004522e0f0';
+
+    const form = document.getElementById('waitlist-form');
+    const emailInput = document.getElementById('email-input');
+    const submitBtn = document.getElementById('submit-btn');
+    const formMessage = document.getElementById('form-message');
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const email = emailInput.value.trim();
+      if (!email) return;
+
+      // Disable button during submission
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Joining...';
+      formMessage.textContent = '';
+      formMessage.className = 'form-message';
+
+      try {
+        const response = await fetch(MAILCHIMP_ACTION_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: new URLSearchParams({
+            EMAIL: email,
+            b_0e73b70a739876cbd41a88642_8c76c16b14: '' // Anti-bot honeypot field (blank)
+          })
+        });
+
+        // With no-cors mode, we always show success after submission
+        // (Mailchimp doesn't return proper CORS headers)
+        formMessage.textContent = "You're in! Check your email to confirm.";
+        formMessage.className = 'form-message success';
+        emailInput.value = '';
+        form.classList.remove('pulse-glow');
+
+        // Optional: Clear success message after 5 seconds
+        setTimeout(() => {
+          formMessage.textContent = '';
+          formMessage.className = 'form-message';
+        }, 5000);
+
+      } catch (err) {
+        formMessage.textContent = 'Something went wrong. Please try again.';
+        formMessage.className = 'form-message error';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Get Early Access';
+      }
+    });
+  </script>
+
+</body>
+</html>

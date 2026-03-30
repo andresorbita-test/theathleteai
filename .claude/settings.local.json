@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh api:*)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "WebFetch(domain:api.github.com)",
+      "Bash(npm install:*)",
+      "Bash(uipro --version)",
+      "Bash(uipro --help)",
+      "Bash(uipro init:*)",
+      "Bash(python3 .claude/skills/ui-ux-pro-max/scripts/search.py \"sports fitness athletic dark premium landing page\" --design-system -p \"Athlete.AI\")",
+      "Bash(python .claude/skills/ui-ux-pro-max/scripts/search.py \"sports fitness athletic dark premium landing page\" --design-system -p \"Athlete.AI\")",
+      "mcp__Claude_Preview__preview_start"
+    ]
+  }
+}
